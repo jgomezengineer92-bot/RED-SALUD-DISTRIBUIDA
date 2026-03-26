@@ -1,0 +1,33 @@
+version: '3.8'
+services:
+  guajira_db:
+    image: couchdb:latest
+    container_name: guajira_db
+    ports: ["5984:5984"]
+    environment: ["COUCHDB_USER=admin", "COUCHDB_PASSWORD=admin"]
+    volumes: ["./couchdata/guajira:/opt/couchdb/data"]
+
+  amazonas_db:
+    image: couchdb:latest
+    container_name: amazonas_db
+    ports: ["5985:5984"]
+    environment: ["COUCHDB_USER=admin123", "COUCHDB_PASSWORD=admin123"]
+    volumes: ["./couchdata/amazonas:/opt/couchdb/data"]
+
+  guainia_db:
+    image: couchdb:latest
+    container_name: guainia_db
+    ports: ["5986:5984"]
+    environment: ["COUCHDB_USER=admin", "COUCHDB_PASSWORD=admin"]
+    volumes: ["./couchdata/guainia:/opt/couchdb/data"]
+
+  narino_db:
+    image: couchdb:latest
+    container_name: narino_db
+    ports: ["5987:5984"]
+    environment: ["COUCHDB_USER=admin", "COUCHDB_PASSWORD=admin"]
+    volumes: ["./couchdata/narino:/opt/couchdb/data"]
+
+networks:
+  default:
+    name: red_p2p_salud
